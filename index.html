@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Praveen | Creative Portfolio</title>
+
+    <!-- Google Fonts -->
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; margin-left: auto; margin-right: auto; }
+        @media (max-width: 768px) { .projects-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar container">
+
+            <a href="#home" class="logo">
+                PRAVEEN<span>.</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="menu-btn" id="menuBtn"
+                    aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+
+    
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <!-- Background Decorations -->
+    <div class="hero-bg-shape shape-left"></div>
+    <div class="hero-bg-shape shape-right"></div>
+    <div class="hero-bg-shape shape-bottom"></div>
+
+    <div class="diagonal-lines"></div>
+
+    <div class="dot-pattern dots-top"></div>
+    <div class="dot-pattern dots-left"></div>
+    <div class="dot-pattern dots-right"></div>
+
+    <div class="container">
+        <div class="hero-content">
+
+            <!-- LEFT SIDE -->
+            <div class="hero-text">
+
+                <p class="hero-intro">
+                    HELLO, I'M
+                    <span class="intro-line"></span>
+                </p>
+
+                <h1 class="hero-title">
+                    Praveen
+                    <span>Manahara</span>
+                </h1>
+
+                <h2 class="hero-role">
+                    Creative Designer & Web Developer
+                </h2>
+
+                <p class="hero-description">
+                    I am an undergraduate student in Multimedia
+                    and Web Technology. I enjoy creating modern
+                    websites, creative designs and digital
+                    experiences.
+                </p>
+
+                <!-- BUTTONS -->
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="hero-btn primary-btn">
+                        View My Work
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#contact" class="hero-btn outline-btn">
+                        Contact Me
+                    </a>
+
+                </div>
+
+                <!-- SOCIAL MEDIA -->
+                <div class="hero-socials">
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank"
+                       aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="https://linkedin.com/in/YOUR_USERNAME"
+                       target="_blank"
+                       aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://facebook.com/YOUR_USERNAME"
+                       target="_blank"
+                       aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE PROFILE -->
+            <div class="hero-image-area">
+
+                <div class="profile-decoration"></div>
+
+                <div class="profile-ring">
+
+                    <div class="profile-inner">
+                        <img src="images/profile.jpg"
+                             alt="Praveen Manahara">
+                    </div>
+
+                </div>
+
+                <!-- Floating Badge -->
+                <div class="developer-badge">
+                    <i class="fas fa-code"></i>
+                    <span>Creative Developer</span>
+                </div>
+
+                <div class="image-glow"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+
+    <!-- About Section -->
+    <section class="section" id="about">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>GET TO KNOW ME</p>
+                <h2>About <span>Me</span></h2>
+            </div>
+
+            <div class="about-content">
+
+                <div class="about-image">
+                    <img src="images/profile.jpg"
+                         alt="About Praveen">
+                </div>
+
+                <div class="about-text">
+
+                    <h3>Designing Ideas. Building Experiences.</h3>
+
+                    <p>
+                        I am an undergraduate student studying Multimedia
+                        and Web Technology. I have an interest in web
+                        development, graphic design, video editing and
+                        creative digital media.
+                    </p>
+
+                    <p>
+                        I enjoy learning new technologies and developing
+                        creative projects that combine design and
+                        technology. My goal is to become a skilled
+                        multimedia professional and web developer.
+                    </p>
+
+                    <div class="about-details">
+                        <p><strong>Name:</strong> Praveen Manahara</p>
+                        <p><strong>Degree:</strong> Multimedia and Web Technology</p>
+                        <p><strong>Location:</strong> Sri Lanka,Galle</p>
+                        <p><strong>Interests:</strong> Web Design, Video Editing, UI/UX</p>
+                    </div>
+
+                    <a href="#contact" class="btn primary-btn">
+                        Let's Talk
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Skills Section -->
+    <
+<!-- SKILLS SECTION -->
+
+<section class="section skills-section" id="skills">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p>MY TECHNOLOGIES</p>
+            <h2>Tools & <span>Skills</span></h2>
+        </div>
+
+        <div class="skills-visual">
+
+            <!-- Connecting Lines -->
+            <svg class="skill-lines"
+                 viewBox="0 0 900 420"
+                 preserveAspectRatio="none">
+
+                <path d="M450 370 Q350 180 80 80"/>
+                <path d="M450 370 Q380 170 230 65"/>
+                <path d="M450 370 Q420 150 380 45"/>
+                <path d="M450 370 Q470 150 530 55"/>
+                <path d="M450 370 Q570 180 690 80"/>
+                <path d="M450 370 Q650 220 820 130"/>
+
+                <path d="M450 370 Q250 250 150 230"/>
+                <path d="M450 370 Q350 250 330 210"/>
+                <path d="M450 370 Q550 250 570 210"/>
+                <path d="M450 370 Q680 270 750 230"/>
+
+            </svg>
+
+            <!-- Center Logo -->
+            <div class="skills-center">
+                <i class="fas fa-code"></i>
+                <span>MY SKILLS</span>
+            </div>
+
+            <!-- Skill Logos -->
+
+            <div class="skill-logo logo-1">
+                <i class="devicon-html5-plain colored"></i>
+                <span>HTML5</span>
+            </div>
+
+            <div class="skill-logo logo-2">
+                <i class="devicon-css3-plain colored"></i>
+                <span>CSS3</span>
+            </div>
+
+            <div class="skill-logo logo-3">
+                <i class="devicon-javascript-plain colored"></i>
+                <span>JavaScript</span>
+            </div>
+
+            <div class="skill-logo logo-4">
+                <i class="devicon-react-original colored"></i>
+                <span>React</span>
+            </div>
+
+            <div class="skill-logo logo-5">
+                <i class="devicon-bootstrap-plain colored"></i>
+                <span>Bootstrap</span>
+            </div>
+
+            <div class="skill-logo logo-6">
+                <i class="devicon-php-plain colored"></i>
+                <span>PHP</span>
+            </div>
+
+            <div class="skill-logo logo-7">
+                <i class="devicon-mysql-plain colored"></i>
+                <span>MySQL</span>
+            </div>
+
+            <div class="skill-logo logo-8">
+                <i class="devicon-photoshop-plain colored"></i>
+                <span>Photoshop</span>
+            </div>
+
+            <div class="skill-logo logo-9">
+                <i class="devicon-illustrator-plain colored"></i>
+                <span>Illustrator</span>
+            </div>
+
+            <div class="skill-logo logo-10">
+                <i class="devicon-figma-plain colored"></i>
+                <span>Figma</span>
+            </div>
+
+            <div class="skill-logo logo-11">
+                <i class="devicon-github-original"></i>
+                <span>GitHub</span>
+            </div>
+
+            <div class="skill-logo logo-12">
+                <i class="devicon-premierepro-plain colored"></i>
+                <span>Premiere Pro</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>MY LEARNING JOURNEY</p>
+                <h2>My <span>Education</span></h2>
+            </div>
+
+            <div class="education-card">
+
+                <div class="education-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <span class="education-date">Undergraduate</span>
+
+                    <h3>Multimedia and Web Technology</h3>
+
+                    <p class="university">
+                        University of Vocational Technology
+                    </p>
+
+                    <p>
+                        Studying multimedia production, web development,
+                        creative design and modern digital technologies.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects Section -->
+    <section class="section projects-section" id="projects">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>MY RECENT WORK</p>
+                <h2>Featured <span>Projects</span></h2>
+            </div>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+
+                    <div class="project-image">
+                        <img src="images/project1.jpg"
+                             alt="Web Development project">
+                    </div>
+
+                    <div class="project-info">
+
+                        <span class="project-category">Development</span>
+
+                        <h3>Web Development</h3>
+
+                        <p>
+                            A responsive tourism website showcasing destinations, experiences and attractions in Sri Lanka.
+                        </p>
+
+                        <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        </div>
+
+                        <a href="https://praveen-webtech.github.io/Tourism-Website/" class="project-link" target="_blank" rel="noopener noreferrer">
+                            View Project <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="project-card">
+
+                    <div class="project-image">
+                        <img src="https://img.youtube.com/vi/H_BsZekA-qI/hqdefault.jpg"
+                             alt="Video Editing Projects">
+                    </div>
+
+                    <div class="project-info">
+
+                        <span class="project-category">Video</span>
+
+                        <h3>Video Editing Projects</h3>
+
+                        <p>
+                            Video editing, visual storytelling and multimedia production work.
+                        </p>
+
+                        <div class="project-tech">
+                        <span>Video Editing</span>
+                        <span>Motion Graphics</span>
+                        </div>
+
+                        <a href="https://youtu.be/H_BsZekA-qI" class="project-link" target="_blank" rel="noopener noreferrer">
+                            View Project <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>GET IN TOUCH</p>
+                <h2>Contact <span>Me</span></h2>
+            </div>
+
+            <div class="contact-content">
+
+                <div class="contact-info">
+
+                    <h3>Let's Work Together</h3>
+
+                    <p>
+                        Have a project idea or want to connect?
+                        Feel free to contact me.
+                    </p>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>your-pravenmanahara7.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Sri Lanka,Galle</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <form class="contact-form" id="contactForm">
+
+                    <input type="text" id="name"
+                           placeholder="Your Name" required>
+
+                    <input type="email" id="email"
+                           placeholder="Your Email" required>
+
+                    <input type="text" id="subject"
+                           placeholder="Subject" required>
+
+                    <textarea id="message"
+                              placeholder="Your Message"
+                              rows="5" required></textarea>
+
+                    <button type="submit" class="btn primary-btn">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="container footer-content">
+
+            <a href="#home" class="logo">
+                PRAVEEN<span>.</span>
+            </a>
+
+            <p>
+                © 2026 Praveen Manahara. All Rights Reserved.
+            </p>
+
+            <a href="#home" class="back-top">
+                <i class="fas fa-arrow-up"></i>
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
