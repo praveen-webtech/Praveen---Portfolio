@@ -927,13 +927,13 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
   e.stopImmediatePropagation();
   var form = this, btn = form.querySelector('button[type="submit"]'), old = btn.innerHTML;
   var v = function (id) { return document.getElementById(id).value; };
-  var to = document.getElementById('emailLink').textContent.trim();
+  var key = 'OYAGE_ACCESS_KEY'; // web3forms.com eken ganna key eka methanata danna
   btn.disabled = true;
   btn.textContent = 'Sending...';
-  fetch('https://formsubmit.co/ajax/' + to, {
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ name: v('name'), email: v('email'), _subject: v('subject'), message: v('message') })
+    body: JSON.stringify({ access_key: key, name: v('name'), email: v('email'), subject: v('subject'), message: v('message') })
   })
   .then(function (r) { return r.json(); })
   .then(function (d) {
