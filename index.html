@@ -925,10 +925,24 @@ body{font-size:1rem}
 document.getElementById('contactForm').addEventListener('submit', function (e) {
   e.preventDefault();
   e.stopImmediatePropagation();
+  var form = this, btn = form.querySelector('button[type="submit"]'), old = btn.innerHTML;
   var v = function (id) { return document.getElementById(id).value; };
-  var to = document.getElementById('emailLink').textContent;
-  var body = v('message') + '\n\n' + v('name') + '\n' + v('email');
-  location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(v('subject')) + '&body=' + encodeURIComponent(body);
+  var to = document.getElementById('emailLink').textContent.trim();
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  fetch('https://formsubmit.co/ajax/' + to, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ name: v('name'), email: v('email'), _subject: v('subject'), message: v('message') })
+  })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (String(d.success) !== 'true') throw new Error(d.message);
+    alert('Message sent!');
+    form.reset();
+  })
+  .catch(function (err) { alert('Message not sent. ' + (err.message || '')); })
+  .then(function () { btn.disabled = false; btn.innerHTML = old; });
 }, true);
 </script>
 <script>
