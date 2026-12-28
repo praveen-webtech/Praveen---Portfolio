@@ -927,7 +927,7 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
   e.stopImmediatePropagation();
   var form = this, btn = form.querySelector('button[type="submit"]'), old = btn.innerHTML;
   var v = function (id) { return document.getElementById(id).value; };
-  var key = 'OYAGE_ACCESS_KEY'; // web3forms.com eken ganna key eka methanata danna
+  var key = '70363e34-6707-43b7-bf05-fa6e6cab57b4'; // Web3Forms access key
   btn.disabled = true;
   btn.textContent = 'Sending...';
   fetch('https://api.web3forms.com/submit', {
