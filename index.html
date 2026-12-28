@@ -14,21 +14,272 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    
     <style>
-        .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; margin-left: auto; margin-right: auto; }
-        @media (max-width: 768px) { .projects-grid { grid-template-columns: 1fr; } }
-    </style>
+:root{--bg:#080611;--plum:#21001F;--deep:#170D2B;--violet:#713BDB;--el:#A66CFF;--mag:#D90091;--pink:#F02D8A;--coral:#FF5A72;--text:#F6F2FC;--muted:#B8AECB;--line:rgba(166,108,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.7 Manrope,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%}ul{list-style:none}
+h1,h2,h3,.logo{font-family:Sora,sans-serif;line-height:1.2}
+.container{width:min(1120px,100% - 40px);margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(8,6,17,.92);border-bottom:1px solid var(--line)}
+.navbar{height:72px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.2rem}.logo span{color:var(--pink)}
+.nav-links{display:flex;gap:32px;font-size:.92rem;color:var(--muted)}.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:8px}
+.hero{padding:88px 0 104px;background:radial-gradient(ellipse at 90% 0,rgba(113,59,219,.34),transparent 55%),linear-gradient(180deg,var(--bg),var(--deep))}
+.hero-bg-shape,.diagonal-lines,.dot-pattern,.image-glow,.profile-decoration,.intro-line,.developer-badge{display:none}
+.hero-content{display:grid;grid-template-columns:1.35fr .65fr;gap:64px;align-items:center}
+.hero-intro{color:var(--muted);font-size:1.05rem}
+.hero-title{font-size:clamp(3rem,8.5vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:12px 0 24px}
+.hero-title span{display:block;background:linear-gradient(95deg,var(--el),var(--pink) 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-role{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600}
+.hero-description{color:var(--muted);max-width:52ch;margin-top:14px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}
+.hero-btn,.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:8px;border:1px solid var(--line);font:700 .93rem Manrope,sans-serif;color:var(--text);cursor:pointer}
+.primary-btn{background:linear-gradient(105deg,var(--violet),var(--mag));border-color:transparent}.hero-btn:hover,.btn:hover{filter:brightness(1.15)}.outline-btn:hover{border-color:var(--el)}
+.hero-socials{display:flex;gap:22px;font-size:1.3rem;color:var(--muted)}.hero-socials a:hover{color:var(--coral)}
+.profile-ring{max-width:340px;margin:auto;aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:var(--plum);box-shadow:18px 18px 0 var(--violet)}
+.profile-inner,.profile-inner img{width:100%;height:100%;border-radius:inherit}.profile-inner{overflow:hidden}
+.profile-inner img,.about-image img,.project-image img{object-fit:cover;display:block;width:100%;height:100%}
+.section{padding:96px 0}
+.section-heading{margin-bottom:44px}.section-heading p{display:none}.section-heading h2{font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.03em}
+.about-content{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:center}
+.about-image{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--deep)}
+.about-text h3{font-size:1.5rem;margin-bottom:16px}.about-text>p{color:var(--muted);margin-bottom:14px}
+.about-details{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 30px}.about-details p{padding:14px 12px 14px 0;border-top:1px solid var(--line)}
+.about-details strong{display:block;color:var(--el);font-size:.8rem}
+.skills-section,.projects-section{background:var(--deep)}
+.education-card{display:flex;gap:28px;padding:36px;border-radius:16px;background:linear-gradient(110deg,var(--deep),var(--plum));border:1px solid var(--line)}
+.education-icon{font-size:2rem;color:var(--coral)}.education-date,.university{color:var(--el);font-weight:700}.education-card p:last-child{color:var(--muted);margin-top:8px}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.project-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}.project-card:hover{border-color:var(--el)}
+.project-image{aspect-ratio:16/9;background:var(--plum)}.project-info{padding:28px}
+.project-category{color:var(--coral);font-size:.82rem;font-weight:700}.project-info h3{margin:6px 0 8px}.project-info p{color:var(--muted)}
+.project-tech{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.project-tech span{font-size:.78rem;padding:4px 11px;border-radius:6px;background:var(--plum)}
+.project-link{color:var(--el);font-weight:700}
+.contact-section{background:radial-gradient(ellipse at 0 100%,rgba(217,0,145,.2),transparent 55%)}
+.contact-content{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.contact-info h3{font-size:1.5rem}.contact-info>p{color:var(--muted);margin:10px 0 24px}
+.contact-item{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.contact-item i{color:var(--pink);width:20px}.contact-item h4{font-size:.8rem;color:var(--muted)}.contact-item p{overflow-wrap:anywhere}
+.contact-form{display:grid;gap:14px}
+.contact-form input,.contact-form textarea{width:100%;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--text);font:inherit}
+.contact-form button{justify-self:start}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+footer{background:var(--plum);padding:28px 0;color:var(--muted);font-size:.88rem}.footer-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.back-top{border:1px solid var(--line);width:40px;height:40px;display:grid;place-items:center;border-radius:8px}
+@media(max-width:860px){
+.menu-btn{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:20px;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}.nav-links.active,.nav-links.open,.nav-links.show{display:flex}
+.hero{padding:56px 0 80px}.hero-content,.about-content,.contact-content,.projects-grid{grid-template-columns:1fr}.profile-ring{width:min(280px,85%)}
+.about-image{max-width:380px}.section{padding:68px 0}}
+@media(max-width:480px){.about-details{grid-template-columns:1fr}.education-card{flex-direction:column;padding:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* smooth section blends */
+.hero{background:radial-gradient(ellipse 70% 65% at 90% 0,rgba(113,59,219,.34),transparent),var(--bg)}
+.skills-section,.projects-section{background:linear-gradient(180deg,var(--bg),var(--deep) 180px,var(--deep) calc(100% - 180px),var(--bg))}
+.contact-section{background:radial-gradient(ellipse 60% 50% at 10% 65%,rgba(217,0,145,.16),transparent),linear-gradient(180deg,var(--bg) 55%,var(--plum))}
+footer{background:var(--plum)}
+.hero-image-area{position:relative}.developer-badge{display:flex;gap:10px;align-items:center;position:absolute;left:0;bottom:24px;padding:12px 16px;border-radius:10px;background:var(--deep);border:1px solid var(--line);font-size:.85rem;font-weight:700}
+.section-heading p{display:block;color:var(--el);font-size:.9rem;font-weight:700}
+.hero-intro .intro-line{display:inline-block;width:40px;height:2px;margin-left:10px;vertical-align:middle;background:var(--pink)}
+
+@keyframes lineGlow {
+    from {
+        stroke: rgba(168, 85, 247, 0.15);
+    }
+
+    to {
+        stroke: rgba(168, 85, 247, 0.7);
+    }
+}
+
+/* Floating Animation */
+
+@keyframes floating {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+/* ===== Profile circle design ===== */
+#home .hero-image-area { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 440px; margin: auto; }
+#home .profile-ring { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; padding: 12px; border-radius: 50%; z-index: 2;
+  background: linear-gradient(135deg, #a855f7, #6516dc, #bd68ff, #6516dc);
+  box-shadow: 0 0 12px #a855f7, 0 0 30px rgba(139,92,246,.55), 0 0 65px rgba(139,92,246,.25); }
+#home .profile-inner { width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #1a1028; border: 5px solid #10091c; }
+#home .profile-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+#home .profile-decoration { display: block; position: absolute; width: 100%; max-width: 460px; aspect-ratio: 1; scale: 1.1; border: 3px solid transparent; border-top-color: #b35cff; border-bottom-color: #822aff; border-radius: 50%; animation: profileRotate 8s linear infinite; pointer-events: none; }
+#home .image-glow { display: block; position: absolute; width: 80%; aspect-ratio: 1; background: #8325ec; border-radius: 50%; filter: blur(100px); opacity: .3; z-index: 0; pointer-events: none; }
+#home .developer-badge { position: absolute; left: -6%; bottom: 12%; display: flex; align-items: center; gap: 15px; padding: 20px 25px; z-index: 4; color: #fff; font-size: 16px; font-weight: 600; background: rgba(19,15,30,.95); border: 1px solid rgba(168,85,247,.25); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 20px rgba(139,92,246,.15); animation: badgeFloat 4s ease-in-out infinite; }
+#home .developer-badge i { color: #a855f7; font-size: 23px; }
+@keyframes profileRotate { to { transform: rotate(360deg); } }
+@keyframes badgeFloat { 50% { transform: translateY(-10px); } }
+@media (max-width: 860px) { #home .hero-image-area { max-width: 320px; } }
+@media (max-width: 480px) { #home .developer-badge { left: -3%; padding: 12px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) {
+#home .profile-decoration, #home .developer-badge{ animation: none; } }
+
+/* ===== Profile circle: rotating lines + site colours ===== */
+#home .hero-image-area { max-width: 400px; padding: 30px; }
+#home .profile-ring { max-width: 340px; padding: 7px;
+  background: linear-gradient(140deg, var(--el), var(--violet) 45%, var(--pink) 80%, var(--coral));
+  box-shadow: 0 0 45px rgba(113,59,219,.4); }
+#home .profile-inner { border: 5px solid var(--bg); background: var(--deep); }
+#home .profile-decoration { left: 50%; top: 50%; translate: -50% -50%; scale: 1; width: calc(100% - 24px); max-width: 376px; border: 0; animation: none; }
+#home .profile-decoration::before, #home .profile-decoration::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid transparent; }
+#home .profile-decoration::before { inset: 0; border-top-color: var(--el); border-left-color: var(--el); animation: profileRotate 9s linear infinite; }
+#home .profile-decoration::after { inset: -12px; border-bottom-color: var(--pink); border-right-color: var(--pink); animation: profileRotate 13s linear infinite reverse; }
+#home { overflow: hidden; }
+#home .image-glow { opacity: .22; }
+#home .developer-badge { left: 0; bottom: 34px; gap: 10px; padding: 12px 18px; font-size: 14px; background: var(--deep); border-color: var(--line); border-radius: 10px; }
+#home .developer-badge i { color: var(--pink); font-size: 18px; }
+@media (max-width: 860px) { #home .hero-image-area { max-width: 340px; } }
+@media (max-width: 480px) { #home .developer-badge { padding: 9px 12px; font-size: 11px; } }
+
+/* ===== Bigger profile circle ===== */
+@media (min-width: 861px) {
+  #home .hero-content { grid-template-columns: 1.1fr .9fr; gap: 40px; }
+  #home .hero-image-area { max-width: 480px; }
+  #home .profile-ring { max-width: 420px; }
+  #home .profile-decoration { max-width: 456px; }
+}
+@media (max-width: 860px) { #home .hero-image-area { max-width: 400px; } }
+#skills .logo-1{left:8.61%;top:21.11%}
+#skills .logo-2{left:25.28%;top:13.89%}
+#skills .logo-3{left:45.09%;top:10.37%}
+#skills .logo-4{left:65.93%;top:14.63%}
+#skills .logo-5{left:86.76%;top:23.70%}
+#skills .logo-6{left:16.94%;top:59.26%}
+#skills .logo-7{left:36.76%;top:54.26%}
+#skills .logo-8{left:58.61%;top:55.37%}
+#skills .logo-9{left:79.44%;top:54.81%}
+#skills .logo-10{left:98.15%;top:33.33%}
+#skills .logo-11{left:46.11%;top:35.19%}
+#skills .logo-12{left:66.94%;top:36.48%}
+#skills .skills-visual{position:relative;max-width:1080px;margin:auto;aspect-ratio:2/1;container-type:inline-size;background:radial-gradient(ellipse 40% 45% at 50% 85%,rgba(139,92,246,.28),transparent)}
+#skills .skill-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(166,108,255,.45);stroke-width:1.3;stroke-dasharray:6 7;pointer-events:none}
+#skills .skill-logo,#skills .skills-center{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%}
+#skills .skill-logo{width:8.4cqw;height:8.4cqw;gap:.4cqw;background:#1f1636;border:1px solid rgba(166,108,255,.55);box-shadow:0 0 18px rgba(139,92,246,.3);transition:scale .2s,box-shadow .2s}
+#skills .skill-logo:hover{scale:1.12;box-shadow:0 0 26px rgba(166,108,255,.85)}
+#skills .skill-logo img{width:3.6cqw;height:3.6cqw}
+#skills .skill-logo span{font-size:max(9px,.95cqw);line-height:1;color:#e9e1fa;white-space:nowrap}
+#skills .skills-center{left:50%;top:85.55%;width:11.5cqw;height:11.5cqw;background:#1c1233;border:2px solid #8b5cf6;box-shadow:0 0 36px rgba(139,92,246,.75);font-weight:700;font-size:1.2cqw;letter-spacing:.12em;color:#cdb8ff}
+#skills .skills-center i{font-size:4cqw;color:#fff}
+@media(max-width:700px){
+#skills .skills-visual{aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;justify-items:center;background:none}
+#skills .skill-lines,#skills .skills-center{display:none}
+#skills .skill-logo{position:static;transform:none;width:92px;height:92px;gap:6px}
+#skills .skill-logo img{width:36px;height:36px}
+#skills .skill-logo span{font-size:11px}
+}
+
+/* ===== Background shadow behind profile photo ===== */
+#home .profile-ring{box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 45px 10px rgba(139,60,247,.6),25px 20px 90px 20px rgba(240,45,138,.35),0 0 140px 50px rgba(113,59,219,.35)}
+
+/* ===== 3D name ===== */
+#home .hero-title span{font-family:Poppins,Sora,sans-serif;font-weight:800;letter-spacing:-.04em;width:fit-content;padding:0 .06em .1em 0;background:linear-gradient(95deg,var(--el),var(--pink) 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #8a2f86) drop-shadow(0 2px 0 #7a2978) drop-shadow(0 2px 0 #6a236a) drop-shadow(0 2px 0 #591d5b) drop-shadow(0 8px 10px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(217,0,145,.35))}
+
+/* ===== Smooth colour blend under skills ===== */
+#skills .skills-visual{background:none}
+#skills.skills-section{background:radial-gradient(ellipse 42% 30% at 50% 79%,rgba(139,92,246,.26),rgba(139,92,246,.1) 50%,transparent 100%),linear-gradient(180deg,var(--bg),var(--deep) 180px,var(--deep) calc(100% - 180px),var(--bg))}
+
+/* ===== Outer ring line colours ===== */
+#home .profile-decoration::before{border-top-color:#8B3DFF;border-left-color:#8B3DFF}
+#home .profile-decoration::after{border-bottom-color:#00D9FF;border-right-color:#00D9FF}
+
+/* ===== Make outer ring lines stand out ===== */
+#home .profile-decoration::before,#home .profile-decoration::after{border-width:4px;z-index:3}
+#home .profile-decoration{z-index:3}
+#home .profile-decoration::before{filter:drop-shadow(0 0 4px #8B3DFF) drop-shadow(0 0 12px #8B3DFF)}
+#home .profile-decoration::after{inset:-18px;filter:drop-shadow(0 0 4px #00D9FF) drop-shadow(0 0 12px #00D9FF)}
+
+/* ===== Project card shadow ===== */
+#projects .project-card{box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 40px rgba(139,61,255,.3);transition:box-shadow .25s,translate .25s}
+#projects .project-card:hover{translate:0 -6px;box-shadow:0 32px 60px rgba(0,0,0,.6),0 0 55px rgba(139,61,255,.55)}
+@media(prefers-reduced-motion:reduce){#projects .project-card:hover{translate:none}}
+
+/* ===== Education card shadow (same as project cards) ===== */
+#education .education-card{box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 40px rgba(139,61,255,.3);transition:box-shadow .25s,translate .25s}
+#education .education-card:hover{translate:0 -6px;box-shadow:0 32px 60px rgba(0,0,0,.6),0 0 55px rgba(139,61,255,.55)}
+@media(prefers-reduced-motion:reduce){#education .education-card:hover{translate:none}}
+
+/* ===== No visible seams between sections ===== */
+#home.hero{background:radial-gradient(ellipse 40% 48% at 76% 48%,rgba(113,59,219,.34),transparent 100%),linear-gradient(180deg,var(--bg),var(--deep) 45%,var(--bg))}
+#skills.skills-section{background:radial-gradient(ellipse 42% 19% at 50% 79%,rgba(139,92,246,.24),rgba(139,92,246,.09) 50%,transparent 100%),linear-gradient(180deg,var(--bg),var(--deep) 180px,var(--deep) calc(100% - 220px),var(--bg) calc(100% - 4px))}
+#contact.contact-section{background:radial-gradient(ellipse 60% 34% at 10% 65%,rgba(217,0,145,.16),transparent 100%),linear-gradient(180deg,var(--bg) 55%,var(--plum) calc(100% - 4px))}
+
+/* ===== Motion: typing role and flowing skill lines ===== */
+#home .hero-role{min-height:1.3em}
+#home .typed::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:4px;vertical-align:-.15em;background:#00D9FF;animation:caret .9s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+#skills .skill-lines path.flow{stroke:#00D9FF;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 94;stroke-dashoffset:6;animation:flow 3s linear infinite;filter:drop-shadow(0 0 4px #00D9FF)}
+@keyframes flow{to{stroke-dashoffset:-94}}
+@media(prefers-reduced-motion:reduce){#skills .skill-lines path.flow{display:none}#home .typed::after{display:none}}
+
+/* ===== Flowing wave background ===== */
+#home.hero{position:relative;isolation:isolate}
+#home .hero-wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.6;-webkit-mask:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+/* ===== Whole-page colours (from version 25) ===== */
+html{background:#050a2a}
+body{background:transparent}
+.section,#home.hero,#about,#skills.skills-section,#education,#projects,#contact.contact-section,footer{background:transparent}
+main p,.section p,.hero p{text-shadow:0 1px 3px #050a2a,0 0 10px #050a2a}
+#home .hero-description{color:#ddd6ee}
+/* plain page background colours */
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+background:linear-gradient(rgba(3,3,12,.45),rgba(3,3,12,.45)),
+radial-gradient(circle 35vw at 0 40%,rgba(255,90,60,.2),transparent),
+radial-gradient(circle 50vw at 100% 60%,rgba(0,190,255,.15),transparent),
+linear-gradient(to bottom right,#12061c,#060c38,#021a45);
+background-blend-mode:normal,screen,screen,normal}
+
+/* ===== Side network background ===== */
+#side-net{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+
+/* ===== Text sizes and spacing ===== */
+body{font-size:1.0625rem}
+.nav-links{font-size:1rem}.logo{font-size:1.35rem}
+#home .hero-title{font-size:clamp(3rem,7vw,5.5rem);line-height:1.05}
+#home .hero-role{font-size:clamp(1.2rem,2.2vw,1.55rem)}
+.hero-intro,.hero-description{font-size:1.1rem}
+.hero-btn,.btn{font-size:1rem}
+.section{padding:80px 0}
+.section-heading{margin-bottom:36px}
+.section-heading p{font-size:1rem}
+.section-heading h2{font-size:clamp(2rem,3.6vw,2.75rem)}
+.about-text h3,.contact-info h3{font-size:1.65rem}
+.about-details strong,.contact-item h4{font-size:.9rem}
+.project-info h3,.education-card h3{font-size:1.35rem}
+.project-category{font-size:.95rem}
+.project-tech span{font-size:.9rem}
+footer{font-size:.95rem}
+#skills .skill-logo{width:9.2cqw;height:9.2cqw}
+#skills .skill-logo span{font-size:max(12px,1.15cqw)}
+#skills .skills-center{font-size:max(12px,1.35cqw)}
+#home.hero{padding:64px 0 80px}
+@media(max-width:700px){
+body{font-size:1rem}
+.section{padding:56px 0}
+.hero-intro,.hero-description{font-size:1rem}
+#skills .skill-logo{width:96px;height:96px}
+#skills .skill-logo span{font-size:12px}
+}
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap" rel="stylesheet">
 </head>
 
 <body>
+<canvas id="side-net" aria-hidden="true"></canvas>
 
     <!-- Navigation -->
     <header>
@@ -59,6 +310,7 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     
 <!-- HERO SECTION -->
 <section class="hero" id="home">
+    <canvas class="hero-wave" aria-hidden="true"></canvas>
 
     <!-- Background Decorations -->
     <div class="hero-bg-shape shape-left"></div>
@@ -87,9 +339,7 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
                     <span>Manahara</span>
                 </h1>
 
-                <h2 class="hero-role">
-                    Creative Designer & Web Developer
-                </h2>
+                <h2 class="hero-role" aria-label="Creative Designer &amp; Web Developer"><span class="typed" aria-hidden="true">Creative Designer &amp; Web Developer</span></h2>
 
                 <p class="hero-description">
                     I am an undergraduate student in Multimedia
@@ -224,7 +474,6 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
 
     <!-- Skills Section -->
-    <
 <!-- SKILLS SECTION -->
 
 <section class="section skills-section" id="skills">
@@ -240,22 +489,22 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
             <!-- Connecting Lines -->
             <svg class="skill-lines"
-                 viewBox="0 0 900 420"
+                 viewBox="0 0 1080 540" aria-hidden="true"
                  preserveAspectRatio="none">
+                <path d="M540 462 Q281 248 93 114"/>
+                <path d="M540 462 Q385 228 273 75"/>
+                <path d="M540 462 Q509 219 487 56"/>
+                <path d="M540 462 Q640 230 712 79"/>
+                <path d="M540 462 Q770 255 937 128"/>
+                <path d="M540 462 Q333 351 183 320"/>
+                <path d="M540 462 Q457 338 397 293"/>
+                <path d="M540 462 Q594 340 633 299"/>
+                <path d="M540 462 Q724 339 858 296"/>
+                <path d="M540 462 Q842 281 1060 180"/>
+                <path d="M540 462 Q516 286 498 190"/>
+                <path d="M540 462 Q646 290 723 197"/>
 
-                <path d="M450 370 Q350 180 80 80"/>
-                <path d="M450 370 Q380 170 230 65"/>
-                <path d="M450 370 Q420 150 380 45"/>
-                <path d="M450 370 Q470 150 530 55"/>
-                <path d="M450 370 Q570 180 690 80"/>
-                <path d="M450 370 Q650 220 820 130"/>
-
-                <path d="M450 370 Q250 250 150 230"/>
-                <path d="M450 370 Q350 250 330 210"/>
-                <path d="M450 370 Q550 250 570 210"/>
-                <path d="M450 370 Q680 270 750 230"/>
-
-            </svg>
+            <path class="flow" pathLength="100" style="animation-delay:-0.00s" d="M540 462 Q281 248 93 114"/><path class="flow" pathLength="100" style="animation-delay:-0.37s" d="M540 462 Q385 228 273 75"/><path class="flow" pathLength="100" style="animation-delay:-0.74s" d="M540 462 Q509 219 487 56"/><path class="flow" pathLength="100" style="animation-delay:-1.11s" d="M540 462 Q640 230 712 79"/><path class="flow" pathLength="100" style="animation-delay:-1.48s" d="M540 462 Q770 255 937 128"/><path class="flow" pathLength="100" style="animation-delay:-1.85s" d="M540 462 Q333 351 183 320"/><path class="flow" pathLength="100" style="animation-delay:-2.22s" d="M540 462 Q457 338 397 293"/><path class="flow" pathLength="100" style="animation-delay:-2.59s" d="M540 462 Q594 340 633 299"/><path class="flow" pathLength="100" style="animation-delay:-2.96s" d="M540 462 Q724 339 858 296"/><path class="flow" pathLength="100" style="animation-delay:-3.33s" d="M540 462 Q842 281 1060 180"/><path class="flow" pathLength="100" style="animation-delay:-3.70s" d="M540 462 Q516 286 498 190"/><path class="flow" pathLength="100" style="animation-delay:-4.07s" d="M540 462 Q646 290 723 197"/></svg>
 
             <!-- Center Logo -->
             <div class="skills-center">
@@ -266,62 +515,62 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
             <!-- Skill Logos -->
 
             <div class="skill-logo logo-1">
-                <i class="devicon-html5-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRjE2MDJDIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRjE2MDJDIiBkPSJNOS4wMzIgMmwxMC4wMDUgMTEyLjA5MyA0NC44OTYgMTIuNDAxIDQ1LjAyLTEyLjM4N0wxMTguOTY4IDJIOS4wMzJ6bTg5LjEyNiAyNi41MzlsLS42MjcgNy4xNzJMOTcuMjU1IDM5SDQ0LjU5bDEuMjU3IDE0aDUwLjE1NmwtLjMzNiAzLjQ3MS0zLjIzMyAzNi4xMTktLjIzOCAyLjI3TDY0IDEwMi42MDl2LjAwMmwtLjAzNC4wMTgtMjguMTc3LTcuNDIzTDMzLjg3NiA3NGgxMy44MTVsLjk3OSAxMC45MTlMNjMuOTU3IDg5SDY0di0uNTQ2bDE1LjM1NS0zLjg3NUw4MC45NTkgNjdIMzMuMjYxbC0zLjM4My0zOC4xMTdMMjkuNTQ5IDI1aDY4LjkzOWwtLjMzIDMuNTM5eiIvPjwvc3ZnPg==" alt="">
                 <span>HTML5</span>
             </div>
 
             <div class="skill-logo logo-2">
-                <i class="devicon-css3-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzNBOUZGIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMzNBOUZGIiBkPSJNOC43NiAxbDEwLjA1NSAxMTIuODgzIDQ1LjExOCAxMi41OCA0NS4yNDQtMTIuNjI2TDExOS4yNCAxSDguNzZ6bTg5LjU5MSAyNS44NjJsLTMuMzQ3IDM3LjYwNS4wMS4yMDMtLjAxNC40Njd2LS4wMDRsLTIuMzc4IDI2LjI5NC0uMjYyIDIuMzM2TDY0IDEwMS42MDd2LjAwMWwtLjAyMi4wMTktMjguMzExLTcuODg4TDMzLjc1IDcyaDEzLjg4M2wuOTg1IDExLjA1NCAxNS4zODYgNC4xNy0uMDA0LjAwOHYtLjAwMmwxNS40NDMtNC4yMjlMODEuMDc1IDY1SDQ4Ljc5MmwtLjI3Ny0zLjA0My0uNjMxLTcuMTI5TDQ3LjU1MyA1MWgzNC43NDlsMS4yNjQtMTRIMzAuNjRsLS4yNzctMy4wNDEtLjYzLTcuMTMxTDI5LjQwMSAyM2g2OS4yODFsLS4zMzEgMy44NjJ6Ii8+PC9zdmc+" alt="">
                 <span>CSS3</span>
             </div>
 
             <div class="skill-logo logo-3">
-                <i class="devicon-javascript-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRjdERjFFIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRjdERjFFIiBkPSJNMiAxdjEyNWgxMjVWMUgyem02Ni4xMTkgMTA2LjUxM2MtMS44NDUgMy43NDktNS4zNjcgNi4yMTItOS40NDggNy40MDEtNi4yNzEgMS40NC0xMi4yNjkuNjE5LTE2LjczMS0yLjA1OS0yLjk4Ni0xLjgzMi01LjMxOC00LjY1Mi02LjkwMS03LjkwMWw5LjUyLTUuODNjLjA4My4wMzUuMzMzLjQ4Ny42NjcgMS4wNzEgMS4yMTQgMi4wMzQgMi4yNjEgMy40NzQgNC4zMTkgNC40ODUgMi4wMjIuNjkgNi40NjEgMS4xMzEgOC4xNzUtMi40MjcgMS4wNDctMS44MS43MTQtNy42MjguNzE0LTE0LjA2NUM1OC40MzMgNzguMDczIDU4LjQ4IDY4IDU4LjQ4IDU4aDExLjcwOWMwIDExIC4wNiAyMS40MTggMCAzMi4xNTIuMDI1IDYuNTguNTk2IDEyLjQ0Ni0yLjA3IDE3LjM2MXptNDguNTc0LTMuMzA4Yy00LjA3IDEzLjkyMi0yNi43NjIgMTQuMzc0LTM1LjgzIDUuMTc2LTEuOTE2LTIuMTY1LTMuMTE3LTMuMjk2LTQuMjYtNS43OTUgNC44MTktMi43NzIgNC44MTktMi43NzIgOS41MDgtNS40ODUgMi41NDcgMy45MTUgNC45MDIgNi4wNjggOS4xMzkgNi45NDkgNS43NDguNzAyIDExLjUzMS0xLjI3MyAxMC4yMzQtNy4zNzgtMS4zMzMtNC45ODYtMTEuNzctNi4xOTktMTguODczLTExLjUzMS03LjIxMS00Ljg0My04LjkwMS0xNi42MTEtMi45NzUtMjMuMzM1IDEuOTc1LTIuNDg3IDUuMzQzLTQuMzQzIDguODc3LTUuMjM1bDMuNjg4LS40NzdjNy4wODEtLjE0MyAxMS41MDcgMS43MjcgMTQuNzU2IDUuMzU1LjkwNC45MTYgMS42NDIgMS45MDQgMy4wMjIgNC4wNDUtMy43NzIgMi40MDQtMy43NiAyLjM4MS05LjE2MyA1Ljg3OS0xLjE1NC0yLjQ4Ni0zLjA2OS00LjA0Ni01LjA5My00LjcyNC0zLjE0Mi0uOTUyLTcuMTA0LjA4My03LjkyNiAzLjQwMy0uMjg1IDEuMDIzLS4yMjYgMS45NzUuMjI3IDMuNjY1IDEuMjczIDIuOTAzIDUuNTQ1IDQuMTY1IDkuMzc3IDUuOTI2IDExLjAzMSA0LjQ3NCAxNC43NTYgOS4yNzEgMTUuNjcyIDE0Ljk4MS44ODIgNC45MTYtLjIxMyA4LjEwNS0uMzggOC41ODF6Ii8+PC9zdmc+" alt="">
                 <span>JavaScript</span>
             </div>
 
             <div class="skill-logo logo-4">
-                <i class="devicon-react-original colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNjFEQUZCIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZyBmaWxsPSIjNjFEQUZCIj48Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSIxMS40Ii8+PHBhdGggZD0iTTEwNy4zIDQ1LjJjLTIuMi0uOC00LjUtMS42LTYuOS0yLjMuNi0yLjQgMS4xLTQuOCAxLjUtNy4xIDIuMS0xMy4yLS4yLTIyLjUtNi42LTI2LjEtMS45LTEuMS00LTEuNi02LjQtMS42LTcgMC0xNS45IDUuMi0yNC45IDEzLjktOS04LjctMTcuOS0xMy45LTI0LjktMTMuOS0yLjQgMC00LjUuNS02LjQgMS42LTYuNCAzLjctOC43IDEzLTYuNiAyNi4xLjQgMi4zLjkgNC43IDEuNSA3LjEtMi40LjctNC43IDEuNC02LjkgMi4zQzguMiA1MCAxLjQgNTYuNiAxLjQgNjRzNi45IDE0IDE5LjMgMTguOGMyLjIuOCA0LjUgMS42IDYuOSAyLjMtLjYgMi40LTEuMSA0LjgtMS41IDcuMS0yLjEgMTMuMi4yIDIyLjUgNi42IDI2LjEgMS45IDEuMSA0IDEuNiA2LjQgMS42IDcuMSAwIDE2LTUuMiAyNC45LTEzLjkgOSA4LjcgMTcuOSAxMy45IDI0LjkgMTMuOSAyLjQgMCA0LjUtLjUgNi40LTEuNiA2LjQtMy43IDguNy0xMyA2LjYtMjYuMS0uNC0yLjMtLjktNC43LTEuNS03LjEgMi40LS43IDQuNy0xLjQgNi45LTIuMyAxMi41LTQuOCAxOS4zLTExLjQgMTkuMy0xOC44cy02LjgtMTQtMTkuMy0xOC44ek05Mi41IDE0LjdjNC4xIDIuNCA1LjUgOS44IDMuOCAyMC4zLS4zIDIuMS0uOCA0LjMtMS40IDYuNi01LjItMS4yLTEwLjctMi0xNi41LTIuNS0zLjQtNC44LTYuOS05LjEtMTAuNC0xMyA3LjQtNy4zIDE0LjktMTIuMyAyMS0xMi4zIDEuMyAwIDIuNS4zIDMuNS45ek04MS4zIDc0Yy0xLjggMy4yLTMuOSA2LjQtNi4xIDkuNi0zLjcuMy03LjQuNC0xMS4yLjQtMy45IDAtNy42LS4xLTExLjItLjQtMi4yLTMuMi00LjItNi40LTYtOS42LTEuOS0zLjMtMy43LTYuNy01LjMtMTAgMS42LTMuMyAzLjQtNi43IDUuMy0xMCAxLjgtMy4yIDMuOS02LjQgNi4xLTkuNiAzLjctLjMgNy40LS40IDExLjItLjQgMy45IDAgNy42LjEgMTEuMi40IDIuMiAzLjIgNC4yIDYuNCA2IDkuNiAxLjkgMy4zIDMuNyA2LjcgNS4zIDEwLTEuNyAzLjMtMy40IDYuNi01LjMgMTB6bTguMy0zLjNjMS41IDMuNSAyLjcgNi45IDMuOCAxMC4zLTMuNC44LTcgMS40LTEwLjggMS45IDEuMi0xLjkgMi41LTMuOSAzLjYtNiAxLjItMi4xIDIuMy00LjIgMy40LTYuMnpNNjQgOTcuOGMtMi40LTIuNi00LjctNS40LTYuOS04LjMgMi4zLjEgNC42LjIgNi45LjIgMi4zIDAgNC42LS4xIDYuOS0uMi0yLjIgMi45LTQuNSA1LjctNi45IDguM3ptLTE4LjYtMTVjLTMuOC0uNS03LjQtMS4xLTEwLjgtMS45IDEuMS0zLjMgMi4zLTYuOCAzLjgtMTAuMyAxLjEgMiAyLjIgNC4xIDMuNCA2LjEgMS4yIDIuMiAyLjQgNC4xIDMuNiA2LjF6bS03LTI1LjVjLTEuNS0zLjUtMi43LTYuOS0zLjgtMTAuMyAzLjQtLjggNy0xLjQgMTAuOC0xLjktMS4yIDEuOS0yLjUgMy45LTMuNiA2LTEuMiAyLjEtMi4zIDQuMi0zLjQgNi4yek02NCAzMC4yYzIuNCAyLjYgNC43IDUuNCA2LjkgOC4zLTIuMy0uMS00LjYtLjItNi45LS4yLTIuMyAwLTQuNi4xLTYuOS4yIDIuMi0yLjkgNC41LTUuNyA2LjktOC4zem0yMi4yIDIxbC0zLjYtNmMzLjguNSA3LjQgMS4xIDEwLjggMS45LTEuMSAzLjMtMi4zIDYuOC0zLjggMTAuMy0xLjEtMi4xLTIuMi00LjItMy40LTYuMnpNMzEuNyAzNWMtMS43LTEwLjUtLjMtMTcuOSAzLjgtMjAuMyAxLS42IDIuMi0uOSAzLjUtLjkgNiAwIDEzLjUgNC45IDIxIDEyLjMtMy41IDMuOC03IDguMi0xMC40IDEzLTUuOC41LTExLjMgMS40LTE2LjUgMi41LS42LTIuMy0xLTQuNS0xLjQtNi42ek03IDY0YzAtNC43IDUuNy05LjcgMTUuNy0xMy40IDItLjggNC4yLTEuNSA2LjQtMi4xIDEuNiA1IDMuNiAxMC4zIDYgMTUuNi0yLjQgNS4zLTQuNSAxMC41LTYgMTUuNUMxNS4zIDc1LjYgNyA2OS42IDcgNjR6bTI4LjUgNDkuM2MtNC4xLTIuNC01LjUtOS44LTMuOC0yMC4zLjMtMi4xLjgtNC4zIDEuNC02LjYgNS4yIDEuMiAxMC43IDIgMTYuNSAyLjUgMy40IDQuOCA2LjkgOS4xIDEwLjQgMTMtNy40IDcuMy0xNC45IDEyLjMtMjEgMTIuMy0xLjMgMC0yLjUtLjMtMy41LS45ek05Ni4zIDkzYzEuNyAxMC41LjMgMTcuOS0zLjggMjAuMy0xIC42LTIuMi45LTMuNS45LTYgMC0xMy41LTQuOS0yMS0xMi4zIDMuNS0zLjggNy04LjIgMTAuNC0xMyA1LjgtLjUgMTEuMy0xLjQgMTYuNS0yLjUuNiAyLjMgMSA0LjUgMS40IDYuNnptOS0xNS42Yy0yIC44LTQuMiAxLjUtNi40IDIuMS0xLjYtNS0zLjYtMTAuMy02LTE1LjYgMi40LTUuMyA0LjUtMTAuNSA2LTE1LjUgMTMuOCA0IDIyLjEgMTAgMjIuMSAxNS42IDAgNC43LTUuOCA5LjctMTUuNyAxMy40eiIvPjwvZz48L3N2Zz4=" alt="">
                 <span>React</span>
             </div>
 
             <div class="skill-logo logo-5">
-                <i class="devicon-bootstrap-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjOTQ2MUZCIiB2aWV3Qm94PSIwIDAgMTI4IDEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjcuMjM1IDEzLjg4NWMtNy4xNzcgMC0xMi40ODYgNi4yODQtMTIuMjQ5IDEzLjA5OS4yMjggNi41NDYtLjA2OCAxNS4wMjYtMi4yMDMgMjEuOTQtMi4xNCA2LjkzNi01Ljc2IDExLjMxOS0xMS42NzMgMTEuODgzdjYuMzg3YzUuOTEzLjU2MyA5LjUzMyA0Ljk0NyAxMS42NzMgMTEuODgzIDIuMTM1IDYuOTE0IDIuNDMgMTUuMzk0IDIuMjAzIDIxLjk0LS4yMzggNi44MTUgNS4wNzIgMTMuMDk4IDEyLjI0OSAxMy4wOThoNzMuNTRjNy4xNzcgMCAxMi40ODYtNi4yODQgMTIuMjQ5LTEzLjA5OC0uMjI4LTYuNTQ2LjA2OC0xNS4wMjYgMi4yMDItMjEuOTQgMi4xNC02LjkzNSA1Ljc1MS0xMS4zMTkgMTEuNjY0LTExLjg4M3YtNi4zODdjLTUuOTEzLS41NjMtOS41MjMtNC45NDctMTEuNjY0LTExLjg4My0yLjEzNC02LjkxNC0yLjQzLTE1LjM5NC0yLjIwMi0yMS45NC4yMzctNi44MTUtNS4wNzItMTMuMDk5LTEyLjI1LTEzLjA5OXptNTguMTE0IDYxLjY4NmMwIDkuMzg0LTcuMDAyIDE1LjA3My0xOC42MjEgMTUuMDczSDQ1LjMwNmEuNDkxLjQ5MSAwIDAxLS40OTEtLjQ5MVYzNy44MjdhLjQ5MS40OTEgMCAwMS40OTEtLjQ5MmgyMS4zMDljOS42ODkgMCAxNi4wNDcgNS4yNDYgMTYuMDQ3IDEzLjMgMCA1LjY1My00LjI3NyAxMC43MTMtOS43MjcgMTEuNnYuMjk2YzcuNDE4LjgxMyAxMi40MTQgNS45NDggMTIuNDE0IDEzLjA0ek02NC41NzEgNDQuMDk2SDUzLjI5M3YxNS45MjJoOS41YzcuMzQyIDAgMTEuMzkxLTIuOTU1IDExLjM5MS04LjIzOCAwLTQuOTUtMy40ODEtNy42ODQtOS42MTMtNy42ODR6bS0xMS4yNzggMjIuMjR2MTcuNTQ4aDExLjY5NWM3LjY0NSAwIDExLjY5NS0zLjA2NiAxMS42OTUtOC44MyAwLTUuNzYzLTQuMTYzLTguNzE4LTEyLjE4Ny04LjcxOHoiLz48L3N2Zz4K" alt="">
                 <span>Bootstrap</span>
             </div>
 
             <div class="skill-logo logo-6">
-                <i class="devicon-php-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjQTVBRUUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBkPSJNNjQgMzAuMzMyQzI4LjY1NCAzMC4zMzIgMCA0NS40MDcgMCA2NHMyOC42NTQgMzMuNjY4IDY0IDMzLjY2OGMzNS4zNDUgMCA2NC0xNS4wNzUgNjQtMzMuNjY4Uzk5LjM0NiAzMC4zMzIgNjQgMzAuMzMyem0tNS45ODIgOS44MWg3LjI5M3YuMDAzbC0xLjc0NSA4Ljk2OGg2LjQ5NmM0LjA4NyAwIDYuOTA4LjcxNCA4LjQ1OCAyLjEzOSAxLjU1MyAxLjQyNyAyLjAxNyAzLjczNyAxLjM5OCA2LjkzbC0zLjA1MyAxNS43aC03LjQwOGwyLjkwMi0xNC45MjljLjMzLTEuNjk4LjIwOC0yLjg1NS0uMzY1LTMuNDczLS41NzMtLjYxNy0xLjc5My0uOTI1LTMuNjU4LS45MjVoLTUuODI4TDU4Ljc1MiA3My44OGgtNy4yOTFsNi41NTctMzMuNzM4ek0yNi43MyA0OS4xMTRoMTQuMTMzYzQuMjUyIDAgNy4zNTUgMS4xMTYgOS4zMDUgMy4zNDggMS45NSAyLjIzMiAyLjUzNiA1LjM0NiAxLjc1OCA5LjM0Ni0uMzIgMS42NDktLjg2MyAzLjE1NC0xLjYyNSA0LjUyLS43NjMgMS4zNjQtMS43NiAyLjYxMy0yLjk5IDMuNzQ1LTEuNDY4IDEuMzczLTMuMDk4IDIuMzUzLTQuODkxIDIuOTM2LTEuNzk0LjU4NS00LjA4Ljg3NS02Ljg1OC44NzVoLTYuMjk0bC0xLjc0NSA4Ljk3aC03LjM1bDYuNTU3LTMzLjc0em01Ny4zNjYgMGgxNC4xM2M0LjI1MiAwIDcuMzUzIDEuMTE2IDkuMzAzIDMuMzQ4aC4wMDJjMS45NSAyLjIzMiAyLjUzOCA1LjM0NiAxLjc2IDkuMzQ2LS4zMiAxLjY0OS0uODYxIDMuMTU0LTEuNjIzIDQuNTItLjc2MyAxLjM2NC0xLjc2IDIuNjEzLTIuOTkyIDMuNzQ1LTEuNDY3IDEuMzczLTMuMDk4IDIuMzUzLTQuODkzIDIuOTM2LTEuNzk0LjU4NS00LjA3Ny44NzUtNi44NTUuODc1aC02LjI5NWwtMS43NDQgOC45N2gtNy4zNWw2LjU1Ny0zMy43NHptLTUxLjA1MSA1LjMyNS0yLjc0MiAxNC4xMmg0LjQ2OGMyLjk2MyAwIDUuMTcyLS41NTYgNi42MjItMS42NzMgMS40NS0xLjExNiAyLjQyOC0yLjk4MSAyLjkzNy01LjU5Mi40ODUtMi41MDcuMjY0LTQuMjc5LS42NjYtNS4zMDktLjkzLTEuMDMyLTIuNzktMS41NDctNS41ODQtMS41NDdoLTUuMDM1em01Ny4zNjMgMC0yLjc0NCAxNC4xMmg0LjQ3YzIuOTY1IDAgNS4xNy0uNTU2IDYuNjIyLTEuNjczIDEuNDQ5LTEuMTE2IDIuNDI3LTIuOTgxIDIuOTM1LTUuNTkyLjQ4Ny0yLjUwNy4yNjYtNC4yNzktLjY2NC01LjMwOS0uOTMtMS4wMzItMi43OTItMS41NDctNS41ODQtMS41NDdoLTUuMDM1eiIvPjwvc3ZnPgo=" alt="">
                 <span>PHP</span>
             </div>
 
             <div class="skill-logo logo-7">
-                <i class="devicon-mysql-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzVCNUU1IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMzVCNUU1IiBkPSJNMTE3LjY4OCA5OC4yNDJjLTYuOTczLS4xOTEtMTIuMjk3LjQ2MS0xNi44NTIgMi4zNzktMS4yOTMuNTQ3LTMuMzU1LjU1OS0zLjU2NiAyLjE4LjcxMS43NDYuODIgMS44NTkgMS4zODcgMi43NzcgMS4wODYgMS43NTQgMi45MjIgNC4xMTMgNC41NTkgNS4zNTIgMS43ODkgMS4zNDggMy42MzMgMi43OTMgNS41NTEgMy45NjEgMy40MTQgMi4wODIgNy4yMjMgMy4yNyAxMC41MDQgNS4zNTIgMS45MzggMS4yMyAzLjg1OSAyLjc3NyA1Ljc1IDQuMTY0LjkzNC42ODQgMS41NjMgMS43NSAyLjc3MyAyLjE4di0uMTk1Yy0uNjM3LS44MTItLjgwMS0xLjkzLTEuMzg3LTIuNzc3bC0yLjU3OC0yLjU3OGMtMi41Mi0zLjM0NC01LjcxOS02LjI4MS05LjExNy04LjcxOS0yLjcxMS0xLjk0OS04Ljc4MS00LjU3OC05LjkxLTcuNzNsLS4xOTktLjE5OWMxLjkyMi0uMjE5IDQuMTcyLS45MTQgNS45NDktMS4zOTEgMi45OC0uNzk3IDUuNjQ1LS41OSA4LjcxOS0xLjM4N2w0LjE2NC0xLjE4N3YtLjc5M2MtMS41NTUtMS41OTQtMi42NjQtMy43MDctNC4zNTktNS4xNTItNC40NDEtMy43ODEtOS4yODUtNy41NTUtMTQuMjczLTEwLjcwMy0yLjc2Ni0xLjc0Ni02LjE4NC0yLjg4My05LjExNy00LjM2My0uOTg4LS40OTYtMi43MTktLjc1OC0zLjM3MS0xLjU4Ni0xLjUzOS0xLjk2MS0yLjM3OS00LjQ0OS0zLjU2Ni02LjczOC0yLjQ4OC00Ljc5My00LjkzLTEwLjAyMy03LjEzNy0xNS4wNjYtMS41MDQtMy40MzctMi40ODQtNi44MjgtNC4zNTktOS45MS05LTE0Ljc5Ny0xOC42ODctMjMuNzMtMzMuNjk1LTMyLjUwOC0zLjE5NS0xLjg2Ny03LjAzOS0yLjYwNS0xMS4xMDItMy41N2wtNi41NDMtLjM5NWMtMS4zMzItLjU1NS0yLjcxNS0yLjE4NC0zLjk2NS0yLjk3N0MxNi45NzcgMy41MiA0LjIyMy0zLjMxMi41MzkgNS42NzItMS43ODUgMTEuMzQgNC4wMTYgMTYuODcxIDYuMDkgMTkuNzQ2YzEuNDU3IDIuMDEyIDMuMzIgNC4yNzMgNC4zNTkgNi41MzkuNjg4IDEuNDkyLjgwNSAyLjk4NCAxLjM5MSA0LjU1OSAxLjQzOCAzLjg4MyAyLjY5NSA4LjEwOSA0LjU1OSAxMS42OTUuOTQxIDEuODE2IDEuOTggMy43MjcgMy4xNzIgNS4zNTIuNzI3Ljk5NiAxLjk4IDEuNDM4IDIuMTggMi45NzMtMS4yMjcgMS43MTUtMS4yOTcgNC4zNzUtMS45ODQgNi41NDMtMy4wOTggOS43Ny0xLjkyNiAyMS45MSAyLjU3OCAyOS4xMzcgMS4zODMgMi4yMjMgNC42NDEgNi45OCA5LjExNyA1LjE1NiAzLjkxOC0xLjU5OCAzLjA0My02LjUzOSA0LjE2NC0xMC45MDIuMjU0LS45ODguMDk4LTEuNzE1LjU5NC0yLjM3OXYuMTk5bDMuNTcgNy4xMzNjMi42NDEgNC4yNTQgNy4zMjQgOC42OTkgMTEuMjk3IDExLjY5OSAyLjA1OSAxLjU1NSAzLjY4IDQuMjQyIDYuMzQ0IDUuMTUydi0uMTk5aC0uMTk5Yy0uNTE2LS44MDUtMS4zMjQtMS4xMzctMS45OC0xLjc4MS0xLjU1MS0xLjUyMy0zLjI3Ny0zLjQxNC00LjU1OS01LjE1Ni0zLjYxMy00LjkwMi02LjgwNS0xMC4yNy05LjcxMS0xNS44NTUtMS4zOTEtMi42NjgtMi41OTgtNS42MDktMy43Ny04LjMyNC0uNDUzLTEuMDQ3LS40NDUtMi42MzMtMS4zODctMy4xNzItMS4yODEgMS45ODgtMy4xNzIgMy41OTgtNC4xNjQgNS45NDUtMS41ODIgMy43NTQtMS43ODkgOC4zMzYtMi4zNzUgMTMuMDgyLS4zNDguMTI1LS4xOTUuMDM5LS4zOTguMTk5LTIuNzYyLS42NjgtMy43My0zLjUwOC00Ljc1OC01Ljk0OS0yLjU5NC02LjE2NC0zLjA3OC0xNi4wOS0uNzkzLTIzLjE5MS41OS0xLjgzNiAzLjI2Mi03LjYxNyAyLjE4LTkuMzE2LS41MTYtMS42OTEtMi4yMTktMi42NzItMy4xNzItMy45NjUtMS4xOC0xLjU5OC0yLjM1NS0zLjcwMy0zLjE3Mi01LjU1MS0yLjEyNS00LjgwNS0zLjExMy0xMC4yMDMtNS4zNTItMTUuMDYyLTEuMDctMi4zMjQtMi44NzUtNC42NzYtNC4zNTktNi43MzgtMS42NDUtMi4yODktMy40ODQtMy45NzctNC43NTgtNi43NDItLjQ1My0uOTg0LTEuMDY2LTIuNTU5LS4zOTgtMy41NjYuMjE1LS42ODQuNTE2LS45NjkgMS4xOTEtMS4xOTEgMS4xNDgtLjg4NyA0LjM1Mi4yOTcgNS41NDcuNzkzIDMuMTggMS4zMiA1LjgzMiAyLjU3OCA4LjUyNyA0LjM2MyAxLjI4OS44NTUgMi41OTggMi41MTIgNC4xNiAyLjk3M2gxLjc4NWMyLjc4OS42NDEgNS45MTQuMTk1IDguNTIzLjk4OCA0LjYwOSAxLjQwMiA4LjczOCAzLjU4MiAxMi40ODggNS45NDkgMTEuNDIyIDcuMjE1IDIwLjc2NiAxNy40OCAyNy4xNTYgMjkuNzM0IDEuMDI3IDEuOTczIDEuNDczIDMuODUyIDIuMzc5IDUuOTQ1IDEuODI0IDQuMjE5IDQuMTI1IDguNTU5IDUuOTQxIDEyLjY4OCAxLjgxNiA0LjExMyAzLjU4MiA4LjI3IDYuMTQ4IDExLjY5NSAxLjM0OCAxLjgwMSA2LjU1MSAyLjc2NiA4LjkxOCAzLjc2NiAxLjY2LjY5OSA0LjM3OSAxLjQzIDUuOTQ5IDIuMzc5IDMgMS44MDkgNS45MDYgMy45NjUgOC43MjMgNS45NDUgMS40MDIuOTkyIDUuNzMgMy4xNjggNS45NDUgNC45NTd6bS04OC42MDUtNzUuNTJjLTEuNDUzLS4wMjctMi40OC4xNTYtMy41NjYuMzk1di4xOTloLjE5NWMuNjk1IDEuNDIyIDEuOTE4IDIuMzQgMi43NzcgMy41NjZsMS45OCA0LjE2NC4xOTktLjE5NWMxLjIyNy0uODY3IDEuNzg5LTIuMjUgMS43ODEtNC4zNjMtLjQ5Mi0uNTItLjU2Mi0xLjE2NC0uOTkyLTEuNzg1LS41NjItLjgyNC0xLjY2LTEuMjg5LTIuMzc1LTEuOTh6bTAgMCIvPjwvc3ZnPgo=" alt="">
                 <span>MySQL</span>
             </div>
 
             <div class="skill-logo logo-8">
-                <i class="devicon-photoshop-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzFBOEZGIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMzFBOEZGIiBkPSJNMjIuNjY2IDEuNkMxMC4xMzMgMS42IDAgMTEuNzM0IDAgMjQuMjY4djc5LjQ2NEMwIDExNi4yNjYgMTAuMTMzIDEyNi40IDIyLjY2NiAxMjYuNGg4Mi42NjhjMTIuNTMzIDAgMjIuNjY2LTEwLjEzNCAyMi42NjYtMjIuNjY4VjI0LjI2OEMxMjggMTEuNzM0IDExNy44NjcgMS42IDEwNS4zMzQgMS42SDIyLjY2NnptMjMuMjAxIDMxLjczNGM0LjM3MyAwIDggLjUzMiAxMC45ODYgMS42NTJBMTkuMDUgMTkuMDUgMCAwIDEgNjQgMzkuMzYxYTE2Ljk3NiAxNi45NzYgMCAwIDEgMy44OTQgNi4wNzljLjggMi4yNCAxLjIyNSA0LjUzMyAxLjIyNSA2LjkzMyAwIDQuNTg3LTEuMDY2IDguMzczLTMuMiAxMS4zNi0yLjEzMiAyLjk4Ni01LjExOCA1LjIyNy04LjU4NSA2LjUwNy0zLjYyNyAxLjMzNC03LjYyNyAxLjgxMy0xMiAxLjgxMy0xLjI4IDAtMi4xMzUgMC0yLjY2OC0uMDUzLS41MzMtLjA1My0xLjI4LS4wNTMtMi4yOTMtLjA1M3YxNy4xMmMuMDUzLjM3My0uMjEzLjY5NC0uNTg2Ljc0N0gyOS40NGMtLjQyNiAwLS42MzgtLjIxNS0uNjM4LS42OTVWMzQuMjRjMC0uMzczLjE2LS41ODguNTMzLS41ODguOTA3IDAgMS43NiAwIDIuOTg2LS4wNTIgMS4yOC0uMDU0IDIuNjEzLS4wNTIgNC4wNTMtLjEwNiAxLjQ0LS4wNTMgMi45ODctLjA1NCA0LjY0LS4xMDcgMS42NTQtLjA1NCAzLjI1NC0uMDUzIDQuODU0LS4wNTN6bTEuMTkgMTAuNTA0YTE4LjY4IDE4LjY4IDAgMCAwLS44MTcuMDAyYy0xLjM4NiAwLTIuNjEzLjAwMS0zLjYyNy4wNTUtMS4wNjYtLjA1NC0xLjgxMi0uMDAxLTIuMTg1LjA1MnYxNy45MmMuNzQ2LjA1NCAxLjQzOC4xMDYgMi4wNzguMTA2aDIuODI4YzIuMDggMCA0LjE2LS4zMiA2LjEzMy0uOTYgMS43MDctLjQ4IDMuMi0xLjQ5NCA0LjM3My0yLjgyNyAxLjEyLTEuMzM0IDEuNjU0LTMuMTQ2IDEuNjU0LTUuNDkzYTguNzc2IDguNzc2IDAgMCAwLTEuMjI2LTQuNzQ2Yy0uOTA3LTEuMzg2LTIuMTg4LTIuNDU0LTMuNzM1LTMuMDQtMS43MjctLjctMy41NzYtMS4wMzMtNS40NzYtMS4wN3ptNDQuNzMgMi43MjNjMi4xODcgMCA0LjQyNy4xNTggNi42MTMuNDc4IDEuNi4yMTMgMy4xNDYuNjQyIDQuNTg2IDEuMjI5LjIxNC4wNTMuNDI3LjI2NS41MzMuNDc4LjA1NC4yMTMuMTA4LjQyNy4xMDguNjR2OC42OTRhLjY1NS42NTUgMCAwIDEtLjI2Ni41MzNjLS40OC4xMDctLjc0Ny4xMDctLjk2IDAtMS42LS44NTMtMy4zMDgtMS40MzktNS4xMjItMS44MTItMS45NzMtLjQyNy0zLjk0Ni0uNjk1LTUuOTcyLS42OTUtMS4wNjctLjA1NC0yLjE4OC4xMDgtMy4yMDEuMzc0LS42OTQuMTYtMS4yOC41MzQtMS42NTMgMS4wNjctLjI2Ni40MjctLjQyNi45Ni0uNDI2IDEuNDRzLjIxNC45Ni41MzQgMS4zODZjLjQ4LjU4NyAxLjExOSAxLjA2OCAxLjgxMiAxLjQ0MmE0OC44IDQ4LjggMCAwIDAgMy43ODcgMS43NTdjMi44OC45NiA1LjY1MyAyLjI5NSA4LjIxMyAzLjg5NSAxLjc2IDEuMTIgMy4yIDIuNjE0IDQuMjEzIDQuNDI3YTExLjUwOSAxMS41MDkgMCAwIDEgMS4yMjggNS40OTMgMTIuNDEyIDEyLjQxMiAwIDAgMS0yLjA4MiA3LjA5MyAxMy4zNjIgMTMuMzYyIDAgMCAxLTUuOTcyIDQuNzQ2Yy0yLjYxNCAxLjEyLTUuODE0IDEuNzA3LTkuNjU0IDEuNzA3LTIuNDU0IDAtNC44NTItLjIxMy03LjI1Mi0uNjkzYTIxLjUxIDIxLjUxIDAgMCAxLTUuNDQtMS43MDdjLS4zNzMtLjIxMy0uNjQxLS41ODctLjU4OC0xLjAxNFY3OC4yNGMwLS4xNi4wNTMtLjM3NC4yMTMtLjQ4LjE2LS4xMDcuMzItLjA1Mi40OC4wNTRhMjIuODMgMjIuODMgMCAwIDAgNi42MTQgMi42MTRjMi4wMjcuNTMzIDQuMTYxLjc5OSA2LjI5NS43OTkgMi4wMjYgMCAzLjQ2Ni0uMjY3IDQuNDI2LS43NDcuODUzLS4zNzMgMS40MzktMS4yOCAxLjQzOS0yLjI0IDAtLjc0Ni0uNDI2LTEuNDQxLTEuMjgtMi4xMzUtLjg1My0uNjkzLTIuNjEzLTEuNDkyLTUuMjI2LTIuNTA1YTMyLjYzOCAzMi42MzggMCAwIDEtNy41NzQtMy44NCAxMy44MSAxMy44MSAwIDAgMS00LjA1My00LjUzMyAxMS40NCAxMS40NCAwIDAgMS0xLjIyNi01LjQ0YzAtMi4yOTMuNjM5LTQuNDggMS44MTItNi40NTMgMS4zMzMtMi4xMzMgMy4zMDgtMy44NCA1LjYwMi00LjkwNiAyLjUwNi0xLjI4IDUuNjUyLTEuODY3IDkuNDQtMS44Njd6Ii8+PC9zdmc+Cg==" alt="">
                 <span>Photoshop</span>
             </div>
 
             <div class="skill-logo logo-9">
-                <i class="devicon-illustrator-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY5QTAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGRhdGEtbmFtZT0iTGF5ZXIgMSIgdmlld0JveD0iMCAwIDEyOCAxMjgiPjxwYXRoIGZpbGw9IiNGRjlBMDAiIGQ9Ik0xMDUuMzMgMS42SDIyLjY3QTIyLjY0IDIyLjY0IDAgMCAwIDAgMjQuMjd2NzkuNDZhMjIuNjQgMjIuNjQgMCAwIDAgMjIuNjcgMjIuNjdoODIuNjZBMjIuNjQgMjIuNjQgMCAwIDAgMTI4IDEwMy43M1YyNC4yN0EyMi42NCAyMi42NCAwIDAgMCAxMDUuMzMgMS42Wm0tMjcuMDkgODhINjcuMDlhLjgyLjgyIDAgMCAxLS44NS0uNTlsLTQuMzctMTIuNzRINDJMMzggODguOGEuOTMuOTMgMCAwIDEtMSAuNzVIMjdjLS41OCAwLS43NC0uMzItLjU4LTFsMTcuMS00OS40Yy4xNi0uNTQuMzItMS4xMi41My0xLjc2YTE4LjE0IDE4LjE0IDAgMCAwIC4zMi0zLjQ3LjU0LjU0IDAgMCAxIC40My0uNTloMTMuODFjLjQzIDAgLjY0LjE2LjcuNDNsMTkuNDYgNTQuOTNjLjE2LjU5IDAgLjg2LS41My44NlptMTguNC0uNmMwIC41OS0uMjEuODUtLjY5Ljg1SDg1LjQ5YS43NS43NSAwIDAgMS0uOC0uODVWNDcuODljMC0uNTMuMjItLjc0LjctLjc0SDk2Yy40OCAwIC42OS4yNi42OS43NFptLTEuMTItNDguMmE2LjMgNi4zIDAgMCAxLTQuODUgMS44NyA2LjYxIDYuNjEgMCAwIDEtNC43NS0xLjg3IDYuODcgNi44NyAwIDAgMS0xLjgxLTQuOTFBNi4yMyA2LjIzIDAgMCAxIDg2IDMxLjE1YTYuOCA2LjggMCAwIDEgNC43NC0xLjg3IDYuNCA2LjQgMCAwIDEgNC44NiAxLjg3IDYuNzUgNi43NSAwIDAgMSAxLjc2IDQuNzQgNi43NiA2Ljc2IDAgMCAxLTEuODQgNC45MVpNNTguNjcgNjUuNDRINDUuMTJjLjgtMi4yNCAxLjYtNC43NSAyLjM1LTcuNDdzMS42NS01LjMzIDIuNDUtNy44OWE2NC42NSA2NC42NSAwIDAgMCAxLjgxLTYuODhoLjExYy4zNyAxLjI4Ljc1IDIuNjcgMS4xNyA0LjE2cy45MSAzLjA5IDEuNDQgNC43NSAxIDMuMjUgMS41NSA0LjkgMSAzLjE1IDEuNDQgNC41OS45MSAyLjcyIDEuMjMgMy44NFoiLz48L3N2Zz4K" alt="">
                 <span>Illustrator</span>
             </div>
 
             <div class="skill-logo logo-10">
-                <i class="devicon-figma-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY2QTNEIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBkPSJNNDUuNSAxMjljMTEuOSAwIDIxLjUtOS42IDIxLjUtMjEuNVY4Nkg0NS41QzMzLjYgODYgMjQgOTUuNiAyNCAxMDcuNVMzMy42IDEyOSA0NS41IDEyOXptMCAwTTI0IDY0LjVDMjQgNTIuNiAzMy42IDQzIDQ1LjUgNDNINjd2NDNINDUuNUMzMy42IDg2IDI0IDc2LjQgMjQgNjQuNXptMCAwTTI0IDIxLjVDMjQgOS42IDMzLjYgMCA0NS41IDBINjd2NDNINDUuNUMzMy42IDQzIDI0IDMzLjQgMjQgMjEuNXptMCAwTTY3IDBoMjEuNUMxMDAuNCAwIDExMCA5LjYgMTEwIDIxLjVTMTAwLjQgNDMgODguNSA0M0g2N3ptMCAwTTExMCA2NC41YzAgMTEuOS05LjYgMjEuNS0yMS41IDIxLjVTNjcgNzYuNCA2NyA2NC41IDc2LjYgNDMgODguNSA0MyAxMTAgNTIuNiAxMTAgNjQuNXptMCAwIi8+PC9zdmc+" alt="">
                 <span>Figma</span>
             </div>
 
             <div class="skill-logo logo-11">
-                <i class="devicon-github-original"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGRkZGIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZyBmaWxsPSIjRkZGRkZGIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTY0IDUuMTAzYy0zMy4zNDcgMC02MC4zODggMjcuMDM1LTYwLjM4OCA2MC4zODggMCAyNi42ODIgMTcuMzAzIDQ5LjMxNyA0MS4yOTcgNTcuMzAzIDMuMDE3LjU2IDQuMTI1LTEuMzEgNC4xMjUtMi45MDUgMC0xLjQ0LS4wNTYtNi4xOTctLjA4Mi0xMS4yNDMtMTYuOCAzLjY1My0yMC4zNDUtNy4xMjUtMjAuMzQ1LTcuMTI1LTIuNzQ3LTYuOTgtNi43MDUtOC44MzYtNi43MDUtOC44MzYtNS40OC0zLjc0OC40MTMtMy42Ny40MTMtMy42NyA2LjA2My40MjUgOS4yNTcgNi4yMjMgOS4yNTcgNi4yMjMgNS4zODYgOS4yMyAxNC4xMjcgNi41NjIgMTcuNTczIDUuMDIuNTQyLTMuOTAzIDIuMTA3LTYuNTY4IDMuODM0LTguMDc2LTEzLjQxMy0xLjUyNS0yNy41MTQtNi43MDQtMjcuNTE0LTI5Ljg0MyAwLTYuNTkzIDIuMzYtMTEuOTggNi4yMjMtMTYuMjEtLjYyOC0xLjUyLTIuNjk1LTcuNjYyLjU4NC0xNS45OCAwIDAgNS4wNy0xLjYyMyAxNi42MSA2LjE5QzUzLjcgMzUgNTguODY3IDM0LjMyNyA2NCAzNC4zMDRjNS4xMy4wMjMgMTAuMy42OTQgMTUuMTI3IDIuMDMzIDExLjUyNi03LjgxMyAxNi41OS02LjE5IDE2LjU5LTYuMTkgMy4yODcgOC4zMTcgMS4yMiAxNC40Ni41OTMgMTUuOTggMy44NzIgNC4yMyA2LjIxNSA5LjYxNyA2LjIxNSAxNi4yMSAwIDIzLjE5NC0xNC4xMjcgMjguMy0yNy41NzQgMjkuNzk2IDIuMTY3IDEuODc0IDQuMDk3IDUuNTUgNC4wOTcgMTEuMTgzIDAgOC4wOC0uMDcgMTQuNTgzLS4wNyAxNi41NzIgMCAxLjYwNyAxLjA4OCAzLjQ5IDQuMTQ4IDIuODk3IDIzLjk4LTcuOTk0IDQxLjI2My0zMC42MjIgNDEuMjYzLTU3LjI5NEMxMjQuMzg4IDMyLjE0IDk3LjM1IDUuMTA0IDY0IDUuMTA0eiIvPjxwYXRoIGQ9Ik0yNi40ODQgOTEuODA2Yy0uMTMzLjMtLjYwNS4zOS0xLjAzNS4xODUtLjQ0LS4xOTYtLjY4NS0uNjA1LS41NDMtLjkwNi4xMy0uMzEuNjAzLS4zOTUgMS4wNC0uMTg4LjQ0LjE5Ny42OS42MS41MzcuOTF6bTIuNDQ2IDIuNzI5Yy0uMjg3LjI2Ny0uODUuMTQzLTEuMjMyLS4yOC0uMzk2LS40Mi0uNDctLjk4My0uMTc3LTEuMjU0LjI5OC0uMjY2Ljg0NC0uMTQgMS4yNC4yOC4zOTQuNDI2LjQ3Mi45ODQuMTcgMS4yNTV6TTMxLjMxMiA5OC4wMTJjLS4zNy4yNTgtLjk3Ni4wMTctMS4zNS0uNTItLjM3LS41MzgtLjM3LTEuMTgzLjAxLTEuNDQuMzczLS4yNTguOTctLjAyNSAxLjM1LjUwNy4zNjguNTQ1LjM2OCAxLjE5LS4wMSAxLjQ1MnptMy4yNjEgMy4zNjFjLS4zMy4zNjUtMS4wMzYuMjY3LTEuNTUyLS4yMy0uNTI3LS40ODctLjY3NC0xLjE4LS4zNDMtMS41NDQuMzM2LS4zNjYgMS4wNDUtLjI2NCAxLjU2NC4yMy41MjcuNDg2LjY4NiAxLjE4LjMzMyAxLjU0M3ptNC41IDEuOTUxYy0uMTQ3LjQ3My0uODI1LjY4OC0xLjUxLjQ4Ni0uNjgzLS4yMDctMS4xMy0uNzYtLjk5LTEuMjM4LjE0LS40NzcuODIzLS43IDEuNTEyLS40ODUuNjgzLjIwNiAxLjEzLjc1Ni45ODggMS4yMzd6bTQuOTQzLjM2MWMuMDE3LjQ5OC0uNTYzLjkxLTEuMjguOTItLjcyMy4wMTctMS4zMDgtLjM4Ny0xLjMxNS0uODc3IDAtLjUwMy41NjgtLjkxIDEuMjktLjkyNC43MTctLjAxMyAxLjMwNi4zODcgMS4zMDYuODh6bTQuNTk4LS43ODJjLjA4Ni40ODUtLjQxMy45ODQtMS4xMjYgMS4xMTctLjcuMTMtMS4zNS0uMTcyLTEuNDQtLjY1My0uMDg2LS40OTguNDIyLS45OTcgMS4xMjItMS4xMjYuNzE0LS4xMjMgMS4zNTQuMTcgMS40NDQuNjYzem0wIDAiLz48L2c+PC9zdmc+" alt="">
                 <span>GitHub</span>
             </div>
 
             <div class="skill-logo logo-12">
-                <i class="devicon-premierepro-plain colored"></i>
+                <img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjQjRBMEZGIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjQjRBMEZGIiBkPSJNNTAuMyAzOC41aC03LjR2MjAuN2g3LjRjNSAwIDkuMS00LjEgOS4xLTkuMXYtMi40YzAtNS4xLTQuMS05LjItOS4xLTkuMnoiLz48cGF0aCBmaWxsPSIjQjRBMEZGIiBkPSJNMCAwdjEyOGgxMjhWMEgwem01MS4yIDY3LjVoLTguM3YyMS4zaC05LjZWMzAuM2gxOC41YzkuNC0uMSAxNy4xIDcuNCAxNy4yIDE2Ljh2Mi4zYzAgOS45LTggMTgtMTcuOCAxOC4xem00Ni4xLTE0LjJzLTcgMC0xMC4xIDEuM3YzNC4ySDc3LjFWNDguOXMxMC4yLTUuMSAyMC4yLTMuOHY4LjJ6Ii8+PC9zdmc+" alt="">
                 <span>Premiere Pro</span>
             </div>
 
@@ -476,7 +725,7 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
                         <i class="fas fa-envelope"></i>
                         <div>
                             <h4>Email</h4>
-                            <p>pravenmanahara7@gmail.com</p>
+                            <p>your-pravenmanahara7.com</p>
                         </div>
                     </div>
 
@@ -544,5 +793,117 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <!-- JavaScript -->
     <script src="js/script.js"></script>
 
+<script>
+(function () {
+    var el = document.querySelector('#home .typed');
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var words = ['Creative Designer', 'Web Developer'], w = 0, i = 0, del = false;
+    (function tick() {
+        i += del ? -1 : 1;
+        el.textContent = words[w].slice(0, i);
+        var wait = del ? 45 : 90;
+        if (!del && i === words[w].length) { del = true; wait = 1600; }
+        else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 350; }
+        setTimeout(tick, wait);
+    })();
+})();
+</script>
+<script>
+(function () {
+    var c = document.querySelector('#home .hero-wave');
+    if (!c) return;
+    var x = c.getContext('2d'), w, h, still = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true;
+    function size() {
+        var r = Math.min(devicePixelRatio || 1, 2);
+        w = c.clientWidth; h = c.clientHeight; c.width = w * r; c.height = h * r;
+        x.setTransform(r, 0, 0, r, 0, 0);
+    }
+    function draw(ms) {
+        var t = (ms || 0) / 3500, g = x.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, '#8B3DFF'); g.addColorStop(.5, '#00D9FF'); g.addColorStop(1, '#F02D8A');
+        x.clearRect(0, 0, w, h); x.strokeStyle = g; x.lineWidth = .7;
+        for (var i = 0; i < 34; i++) {
+            var k = i / 33;
+            x.beginPath();
+            for (var px = 0; px <= w + 10; px += 10) {
+                var u = px / w;
+                var y = h * .68 - u * h * .12
+                    + Math.sin(u * 6.5 + t + k * 1.2) * h * .15
+                    + Math.sin(u * 3 - t * .7 + k * 3.5) * h * .1
+                    + (k - .5) * h * .12;
+                px ? x.lineTo(px, y) : x.moveTo(px, y);
+            }
+            x.stroke();
+        }
+    }
+    function loop(ms) { if (seen) draw(ms); requestAnimationFrame(loop); }
+    addEventListener('resize', function () { size(); draw(); });
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(c);
+    size(); draw();
+    if (!still) requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function () {
+    var c = document.getElementById('side-net'), g = c.getContext('2d');
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W, H, band, link, pts, grad;
+    function build() {
+        var r = Math.min(devicePixelRatio || 1, 2);
+        W = c.clientWidth; H = c.clientHeight;
+        c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
+        band = W * (W < 700 ? .25 : .28);          // how far in from each side
+        link = W < 700 ? 110 : 180;                // longest line
+        var n = Math.max(10, Math.round(band * H / 9000));   // dots per side
+        pts = [];
+        for (var side = 0; side < 2; side++)
+            for (var i = 0; i < n; i++) {
+                var min = side ? W - band : 0;
+                pts.push({ x: min + Math.random() * band, y: Math.random() * H, min: min,
+                           vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 });
+            }
+        grad = g.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, '#ff6a6a');
+        grad.addColorStop(.25, '#e070d0');
+        grad.addColorStop(.75, '#8a6cff');
+        grad.addColorStop(1, '#3fbcff');
+        draw();
+    }
+    function draw() {
+        g.clearRect(0, 0, W, H);
+        g.strokeStyle = g.fillStyle = grad;
+        g.lineWidth = 1;
+        var dim = W < 700 ? .6 : 1;
+        for (var i = 0; i < pts.length; i++) {
+            var a = pts[i];
+            for (var j = i + 1; j < pts.length; j++) {
+                var b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d < link) {
+                    g.globalAlpha = (1 - d / link) * .55 * dim;
+                    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+                }
+            }
+            g.globalAlpha = .7 * dim;
+            g.beginPath(); g.arc(a.x, a.y, 1.8, 0, 7); g.fill();
+        }
+        g.globalAlpha = 1;
+    }
+    function loop() {
+        pts.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < p.min || p.x > p.min + band) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+        });
+        draw();
+        requestAnimationFrame(loop);
+    }
+    var lastW = innerWidth;
+    addEventListener('resize', function () {
+        if (innerWidth !== lastW) { lastW = innerWidth; build(); }
+    });
+    build();
+    if (!still) requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
